@@ -1,1 +1,10 @@
-# flipper
+# Flipper Leblond Bros
+
+Un flipper en taille réelle, en réalité augmentée (Meta Quest), ou à jouer sur téléphone et ordinateur.
+
+**Jouer : https://adriencphoto-commits.github.io/flipper/**
+
+- Dix tables tirées des lieux et des duos du jeu de ping-pong Leblond Bros
+- Premier à trois points
+
+`index.html` est le jeu complet, en une seule page. Moteur 3D Babylon.js chargé depuis jsDelivr.
