@@ -4,7 +4,7 @@ Un flipper en taille réelle, en réalité augmentée (Meta Quest), ou à jouer 
 
 **Jouer : https://adriencphoto-commits.github.io/flipper/**
 
-- Dix tables tirées des lieux et des duos du jeu de ping-pong Leblond Bros
+- Onze tables. Dix viennent des lieux et des duos du jeu de ping-pong Leblond Bros, la onzième se passe en Bretagne, chez de jeunes parents
 - Premier à trois points
 
 `index.html` est le jeu complet, en une seule page. Moteur 3D Babylon.js chargé depuis jsDelivr.
