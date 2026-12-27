@@ -1655,7 +1655,7 @@ class Son {
     for (let i = 0; i < 3; i++) { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), p = this.panneau(); s.buffer = r; s.loop = true; s.loopStart = i * 0.4; f.type = 'bandpass'; f.frequency.value = 320; f.Q.value = 0.7; g.gain.value = 0; s.connect(f).connect(g).connect(p); p.connect(this.out); s.start(); this.roules.push({ s, f, g, p }); }
   }
   /* sons enregistrés du dossier sons/ (créés avec ElevenLabs) ; si un fichier manque, le son synthétisé joue à sa place */
-  charger() { this.e = {}; for (const n of ['batteur', 'bumper', 'fronde', 'cible', 'trou', 'salle-bravo', 'salle-explose', 'salle-oh', 'salle-rires', 'joie', 'contre']) fetch('sons/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && this.ctx.decodeAudioData(b)).then(b => { if (b) this.e[n] = b; }).catch(() => { }); }
+  charger() { this.e = {}; for (const n of ['batteur', 'bumper', 'fronde', 'cible', 'trou', 'salle-bravo', 'salle-explose', 'salle-oh', 'salle-rires', 'joie', 'contre', 'gagne']) fetch('sons/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && this.ctx.decodeAudioData(b)).then(b => { if (b) this.e[n] = b; }).catch(() => { }); }
   jouer(n, o, g = 1, r = 1) { const b = this.e[n], c = this.ctx; if (!b) return false; const s = c.createBufferSource(), a = c.createGain(); s.buffer = b; s.playbackRate.value = r; a.gain.value = g; s.connect(a).connect(o); s.start(); return true; }
   get ok() { return this.ctx && this.on; }
   panneau() { const p = this.ctx.createPanner(); p.panningModel = 'equalpower'; p.refDistance = 1.0; p.rolloffFactor = 0.7; return p; }
