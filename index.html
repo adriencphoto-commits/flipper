@@ -389,6 +389,8 @@ const Verdict = {
   },
   // f prêt à l'emploi pour un son { e, ctx, jouer }
   par(snd, sortie, k = 1) { return (n, v, x, d) => { if (!snd.e || !snd.e[n]) return false; setTimeout(() => snd.jouer(n, sortie(), v * k, x), d * 1000); return true; }; },
+  // une des musiques de fin présentes : base, base2, base3, sans reprendre la dernière
+  musique(snd, base) { return this.tirer('z' + base, [base, base + 2, base + 3].filter(n => snd.e && snd.e[n])) || base; },
   // joue la réaction ; f(son, volume, vitesse, délai) rend false si le fichier manque
   salle(f, table) {
     const r = this.r; if (!r) return false; const S = (table || this.SALLE)[r.d], g = { remonte: 'serre', longue: 'serre', record: 'serre' }[r.g] || r.g; let ok = false;
@@ -1534,7 +1536,7 @@ class Son {
   point(n) { if (!this.ok) return;[523, 659, 784, 1047, 1319].slice(0, 3 + n).forEach((f, i) => this.tone(this.out, f, 0.22, 0.10, 'square', 0, i * 0.075)); }
   progres() { if (this.ok) [784, 1047].forEach((f, i) => this.tone(this.out, f, 0.12, 0.07, 'square', 0, i * 0.07)); }
   fusion() { if (!this.ok) return; for (let i = 0; i < 14; i++) this.tone(this.out, 262 * 2 ** (i / 7), 0.12, 0.06, 'sawtooth', 0, i * 0.045); this.burst(this.out, 900, 0.5, 0.6, 0.5, 0.6); }
-  final(g) { if (this.ok) (g ? [523, 523, 523, 698, 880, 784, 698, 880, 1047] : [392, 370, 349, 330, 262]).forEach((f, i) => this.tone(this.out, f, g ? 0.24 : 0.4, 0.11, 'square', 0, i * (g ? 0.12 : 0.2))); }
+  final(g) { if (this.ok && !this.jouer(Verdict.musique(this, g ? 'gagne' : 'perdu'), this.out, 0.8)) (g ? [523, 523, 523, 698, 880, 784, 698, 880, 1047] : [392, 370, 349, 330, 262]).forEach((f, i) => this.tone(this.out, f, g ? 0.24 : 0.4, 0.11, 'square', 0, i * (g ? 0.12 : 0.2))); }
   tick(h) { if (this.ok) this.tone(this.out, h ? 1180 : 820, 0.05, 0.06, 'triangle'); }
   bravo(n = 24) { if (this.ok) for (let i = 0; i < n; i++) this.burst(this.out, 1100 + Math.random() * 900, 1.3, 0.03, 0.14 * (1 - i / n * 0.7), i * 0.045 + Math.random() * 0.05); }
 }
