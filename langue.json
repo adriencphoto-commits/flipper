@@ -439,7 +439,8 @@
   "AIMANT": "IMÁN",
   "FILET": "RED",
   "RETOUR": "VUELTA",
-  "Non": "No"
+  "Non": "No",
+  "Auto": "Auto"
  },
  "extraits": []
 }
